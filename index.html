@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Лерочки ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(135deg, #f8b8ce, #b9a2df, #819acb);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+  text-align: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 410px;
+  padding: 42px 25px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.19);
+  border: 1px solid rgba(255,255,255,.4);
+  box-shadow: 0 15px 50px rgba(65,35,90,.2);
+  backdrop-filter: blur(12px);
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.heart {
+  font-size: 48px;
+  animation: heartbeat 1.5s infinite;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 15px 25px;
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #8d527d;
+  background: #fff;
+  cursor: pointer;
+  box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+#sky {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at bottom, #17234d, #070b20 75%);
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 7px white;
+  animation: twinkle 2s infinite alternate;
+}
+
+.shooting {
+  position: absolute;
+  top: 20%;
+  left: -150px;
+  width: 130px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, white);
+  transform: rotate(25deg);
+  animation: shoot 2s ease-in forwards;
+}
+
+.message {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 90%;
+  max-width: 480px;
+  transform: translate(-50%, -40%);
+  opacity: 0;
+  transition: opacity 2s, transform 2s;
+  text-align: center;
+  padding: 20px;
+}
+
+.message.show {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.message h2 {
+  font-size: 30px;
+  color: #ffd9ed;
+  text-shadow: 0 0 20px #e6a8ff;
+}
+
+.message p {
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+#back {
+  margin-top: 25px;
+}
+
+@keyframes heartbeat {
+  0%, 100% {transform: scale(1);}
+  50% {transform: scale(1.2);}
+}
+
+@keyframes twinkle {
+  from {opacity: .3;}
+  to {opacity: 1;}
+}
+
+@keyframes shoot {
+  to {
+    left: 120%;
+    top: 70%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page" id="home">
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>Для моей Лерочки</h1>
+    <p>
+      Иногда самые красивые вещи в жизни
+      появляются совершенно неожиданно...
+    </p>
+    <p>
+      Я приготовил для тебя маленький сюрприз.
+    </p>
+    <button onclick="openSky()">
+      Посмотри на небо ✨
+    </button>
+  </div>
+</div>
+
+<div id="sky">
+  <div id="stars"></div>
+
+  <div class="message" id="message">
+    <div style="font-size:45px">✨❤️✨</div>
+    <h2>Лерочка...</h2>
+    <p>
+      Посмотри, сколько звёзд на этом небе.
+      Но даже среди миллиардов звёзд
+      есть одна особенная.
+    </p>
+    <p>
+      И знаешь что?
+      Иногда один человек может сделать
+      мир чуточку ярче просто тем,
+      что он в нём есть. ❤️
+    </p>
+    <button id="back" onclick="goBack()">
+      Вернуться 💗
+    </button>
+  </div>
+</div>
+
+<script>
+const sky = document.getElementById("sky");
+const home = document.getElementById("home");
+const message = document.getElementById("message");
+
+let started = false;
+
+function openSky() {
+  home.style.display = "none";
+  sky.style.display = "block";
+
+  if (!started) {
+    started = true;
+    createStars();
+
+    const shooting = document.createElement("div");
+    shooting.className = "shooting";
+    sky.appendChild(shooting);
+
+    setTimeout(() => {
+      message.classList.add("show");
+    }, 3000);
+  } else {
+    message.classList.add("show");
+  }
+}
+
+function createStars() {
+  const container = document.getElementById("stars");
+
+  for (let i = 0; i < 130; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.animationDelay = Math.random() * 3 + "s";
+    star.style.opacity = Math.random();
+    container.appendChild(star);
+  }
+}
+
+function goBack() {
+  message.classList.remove("show");
+  sky.style.display = "none";
+  home.style.display = "flex";
+}
+</script>
+
+</body>
+</html>
